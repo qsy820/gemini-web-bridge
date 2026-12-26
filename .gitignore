@@ -1,0 +1,8 @@
+bridge_token.txt
+extension/config.js
+bridge_server.log
+bridge_server.err.log
+.bridge_server.pid
+outputs/
+__pycache__/
+*.pyc
