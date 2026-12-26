@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gemini Web Local Bridge</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 310px;
+      margin: 0;
+      padding: 14px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 13px;
+      background: #0f141d;
+      color: #e6edf7;
+    }
+    h1 {
+      font-size: 14px;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .badge.ok { background: #123b2a; color: #5ef0a8; }
+    .badge.off { background: #3b1820; color: #ff8a9b; }
+    .card {
+      background: #171e2b;
+      border: 1px solid #263145;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 0;
+      gap: 8px;
+    }
+    .muted { color: #93a3bc; font-size: 12px; }
+    .err { color: #ff8a9b; font-size: 11px; word-break: break-all; margin-top: 6px; }
+    label { display: block; font-size: 11px; color: #9fb0ca; margin: 6px 0 3px; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #2e3b52;
+      background: #0d121a;
+      color: #e6edf7;
+      font-size: 12px;
+    }
+    .actions { display: flex; gap: 6px; margin-top: 8px; }
+    button {
+      flex: 1;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #2b6ef2;
+      color: #fff;
+    }
+    button.secondary { background: #263145; color: #dbe5f5; }
+    button.warn { background: #8f4b16; color: #fff; }
+    button:hover { filter: brightness(1.08); }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    <span>Gemini Local Bridge</span>
+    <span id="statusBadge" class="badge off">检测中</span>
+  </h1>
+
+  <div class="card">
+    <div class="row">
+      <span class="muted">Gemini 标签页</span>
+      <span id="tabState">未检测</span>
+    </div>
+    <div class="row">
+      <span class="muted">当前任务</span>
+      <span id="taskState">空闲</span>
+    </div>
+    <div class="row">
+      <span class="muted">Token</span>
+      <span id="tokenState">-</span>
+    </div>
+    <div id="errorText" class="err" style="display:none;"></div>
+    <div class="actions">
+      <button id="openGeminiBtn" class="secondary">打开 Gemini</button>
+      <button id="pauseBtn" class="secondary">暂停派发</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="muted" style="margin-bottom:4px;">高级设置（默认已自动同步，无需手填）</div>
+    <label for="baseUrlInput">本地桥接地址</label>
+    <input id="baseUrlInput" type="text" placeholder="http://127.0.0.1:18923" />
+    <label for="tokenInput">自定义 Token（留空使用 config.js）</label>
+    <input id="tokenInput" type="password" placeholder="留空自动读取本地 config.js" />
+    <div class="checkbox-row">
+      <input id="autoOpenChk" type="checkbox" checked />
+      <label for="autoOpenChk" style="margin:0;color:#dbe5f5;">无标签页时自动在后台打开 Gemini</label>
+    </div>
+    <div class="checkbox-row">
+      <input id="autoActivateChk" type="checkbox" checked />
+      <label for="autoActivateChk" style="margin:0;color:#dbe5f5;">生成时切到 Gemini 标签页（防 Edge 后台节流）</label>
+    </div>
+    <div class="actions">
+      <button id="saveBtn">保存并重连</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
